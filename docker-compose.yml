@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./backend
+    container_name: pos_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_URL=sqlite:////data/pos.db
+    volumes:
+      - pos_data:/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: pos_frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pos_data:

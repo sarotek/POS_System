@@ -1,0 +1,19 @@
+# Dependencies & builds
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local data
+*.db
+*.db-shm
+*.db-wal
+data/
+uploads/
+
+# Env & OS
+.env
+.env.*
+.DS_Store

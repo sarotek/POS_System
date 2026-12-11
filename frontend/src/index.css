@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+/* Small helpers */
+.btn { @apply inline-flex items-center justify-center px-3 py-2 rounded-md text-sm font-medium transition-colors; }
+.btn-primary { @apply bg-brand text-white hover:bg-brand-dark; }
+.btn-secondary { @apply bg-gray-100 text-gray-800 hover:bg-gray-200; }
+.btn-danger { @apply bg-red-500 text-white hover:bg-red-600; }
+.card { @apply bg-white rounded-xl shadow-sm border border-gray-200; }
+.card-header { @apply px-4 py-3 border-b border-gray-100 font-semibold; }
+.card-body { @apply p-4; }
+.input { @apply border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand focus:border-brand; }
+.select { @apply border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand focus:border-brand bg-white; }
+.table th { @apply text-left text-sm font-semibold text-gray-700; }
+.table td { @apply text-sm text-gray-800; }
+.badge { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium; }
+.badge-open { @apply bg-amber-100 text-amber-800; }
+.badge-paid { @apply bg-emerald-100 text-emerald-800; }
+
+body { @apply bg-gray-50 text-gray-900; }
