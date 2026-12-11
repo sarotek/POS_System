@@ -9,6 +9,7 @@ import MenuAdmin from "./admin/MenuAdmin.jsx";
 import AddonsAdmin from "./admin/AddonsAdmin.jsx";
 import TablesAdmin from "./admin/TablesAdmin.jsx";
 import Reports from "./admin/Reports.jsx";
+import Settings from "./admin/Settings.jsx";
 
 const NAV = [
   { id: "dash", th: "ภาพรวม", en: "Dashboard", icon: "chart" },
@@ -18,12 +19,12 @@ const NAV = [
   { id: "addons", th: "Add-on", en: "Add-ons", icon: "sparkle" },
   { id: "tables", th: "โต๊ะ", en: "Tables", icon: "table" },
   { id: "reports", th: "รายงาน", en: "Reports", icon: "chart" },
+  { id: "settings", th: "ตั้งค่า", en: "Settings", icon: "cog" },
 ];
 // In the design, but the backend has no support yet.
 const SOON = [
   { id: "members", th: "สมาชิก", en: "Members", icon: "users" },
   { id: "promo", th: "โปรโมชั่น", en: "Promotions", icon: "tag" },
-  { id: "settings", th: "ตั้งค่า", en: "Settings", icon: "cog" },
 ];
 
 // ===== Login =====
@@ -159,12 +160,13 @@ export default function AdminApp() {
     <>
       <AdminShell tab={tab} setTab={go} onLogout={() => { localStorage.removeItem("admin_secret"); setAuthed(false); }}>
         {tab === "dash" && <Dashboard go={go} />}
-        {tab === "pos" && <PosRegister notify={notify} />}
+        {tab === "pos" && <PosRegister notify={notify} go={go} />}
         {tab === "orders" && <Orders notify={notify} />}
         {tab === "menu" && <MenuAdmin notify={notify} />}
         {tab === "addons" && <AddonsAdmin notify={notify} />}
         {tab === "tables" && <TablesAdmin notify={notify} />}
         {tab === "reports" && <Reports notify={notify} />}
+        {tab === "settings" && <Settings notify={notify} />}
       </AdminShell>
       <Toast msg={toast} onDone={() => setToast(null)} />
     </>

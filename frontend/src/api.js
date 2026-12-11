@@ -230,3 +230,18 @@ export async function qrOrderStatus(orderId, tableToken, itemIds) {
   const r = await fetch(url);
   return r.json();
 }
+
+// Admin - Settings (PromptPay)
+export async function adminGetSettings() {
+  const r = await fetch(`${API}/admin/settings`, { headers: adminHeaders() });
+  return r.json();
+}
+
+export async function adminPatchSettings(payload) {
+  const r = await fetch(`${API}/admin/settings`, {
+    method: "PATCH",
+    headers: adminHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify(payload),
+  });
+  return r.json();
+}

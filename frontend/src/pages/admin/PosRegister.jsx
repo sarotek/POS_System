@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { getAddons, getMenu, getOrder, listPosTables, pay, posAddItem, posDeleteItem } from "../../api.js";
-import { CATEGORIES, FoodImage, Icon, Modal, StatusPill, THB, Topbar, catOf, cls, errText } from "../../ui.jsx";
+import { adminGetSettings, getAddons, getMenu, getOrder, listPosTables, pay, posAddItem, posDeleteItem } from "../../api.js";
+import { CATEGORIES, FoodImage, Icon, Modal, QrCode, StatusPill, THB, Topbar, catOf, cls, errText } from "../../ui.jsx";
+import { formatPromptPayId, isValidPromptPayId, promptPayPayload } from "../../promptpay.js";
 
 function AddonPicker({ item, addons, onClose, onConfirm }) {
   const [picked, setPicked] = useState([]);
@@ -34,6 +35,24 @@ function AddonPicker({ item, addons, onClose, onConfirm }) {
       <div className="text-[11px] font-mono uppercase tracking-widest ink-soft mt-4 mb-2">โน้ต</div>
       <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="เช่น ไม่ใส่ผัก" className="form-input" />
     </Modal>
+  );
+}
+
+// Full-screen PromptPay QR to turn toward the customer.
+function PromptPayModal({ pp, amount, label, onClose }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center fade-in" style={{ background: "rgba(26,20,14,.6)" }} onMouseDown={onClose}>
+      <div className="rounded-3xl p-8 text-center slide-up" style={{ background: "#fff", color: "#251A12" }} onMouseDown={(e) => e.stopPropagation()}>
+        <div className="inline-flex items-center gap-2 rounded-lg px-3 py-1 text-white text-sm font-medium" style={{ background: "#0E3B6B" }}>PromptPay · พร้อมเพย์</div>
+        <div className="text-sm mt-3" style={{ color: "#6B5240" }}>{label}</div>
+        <div className="font-display text-5xl mt-1">{THB(amount)}</div>
+        <div className="flex justify-center mt-4"><QrCode value={promptPayPayload(pp.promptpay_id, amount)} size={340} /></div>
+        <div className="mt-3 text-base">{pp.promptpay_name || "StreamHome 888"}</div>
+        <div className="font-mono text-xs" style={{ color: "#6B5240" }}>{formatPromptPayId(pp.promptpay_id)}</div>
+        <div className="text-xs mt-2" style={{ color: "#6B5240" }}>สแกนด้วยแอปธนาคารใดก็ได้ ยอดเงินจะขึ้นให้อัตโนมัติ</div>
+        <button onClick={onClose} className="btn-ink rounded-xl px-5 py-2.5 text-sm mt-5 inline-flex items-center gap-2"><Icon name="x" size={14} />ปิด</button>
+      </div>
+    </div>
   );
 }
 
@@ -75,7 +94,7 @@ function SlipModal({ slip, onClose }) {
   );
 }
 
-export default function PosRegister({ notify }) {
+export default function PosRegister({ notify, go }) {
   const [tables, setTables] = useState([]);
   const [tableId, setTableId] = useState(() => Number(localStorage.getItem("sh_pos_table")) || null);
   const [order, setOrder] = useState(null);
@@ -87,6 +106,9 @@ export default function PosRegister({ notify }) {
   const [method, setMethod] = useState("CASH");
   const [amount, setAmount] = useState("");
   const [slip, setSlip] = useState(null);
+  const [pp, setPp] = useState(null);        // PromptPay settings
+  const [qrAmount, setQrAmount] = useState(null); // null = follow the bill total
+  const [bigQr, setBigQr] = useState(false);
   const [busy, setBusy] = useState(false);
   const tableRef = useRef(tableId);
   tableRef.current = tableId;
@@ -106,12 +128,13 @@ export default function PosRegister({ notify }) {
     getMenu().then((m) => setMenu(Array.isArray(m) ? m : [])).catch(() => {});
     Promise.all(["FOOD", "DRINK", "SNACK"].map((c) => getAddons(c))).then(([food, drink, snack]) =>
       setAddonsByCat({ FOOD: food || [], DRINK: drink || [], SNACK: snack || [] })).catch(() => {});
+    adminGetSettings().then((s) => setPp(s && !s.detail ? s : null)).catch(() => {});
     refresh();
     const id = setInterval(refresh, 3000);
     return () => clearInterval(id);
   }, []);
 
-  useEffect(() => { localStorage.setItem("sh_pos_table", tableId || ""); setAmount(""); refresh(); }, [tableId]);
+  useEffect(() => { localStorage.setItem("sh_pos_table", tableId || ""); setAmount(""); setQrAmount(null); refresh(); }, [tableId]);
 
   const items = useMemo(() => menu.filter((m) =>
     (q.trim() ? m.name.toLowerCase().includes(q.trim().toLowerCase()) : catOf(m) === tab)), [menu, tab, q]);
@@ -149,10 +172,15 @@ export default function PosRegister({ notify }) {
     if (r.ok) {
       setSlip({ order, res: r, method, amount: amt });
       setAmount("");
+      setQrAmount(null);
+      setBigQr(false);
       setOrder(null);
       refresh();
     } else notify(errText(r), true);
   }
+
+  const ppReady = !!pp && isValidPromptPayId(pp.promptpay_id);
+  const scanAmount = qrAmount !== null ? Number(qrAmount || 0) : Number(order?.total || 0);
 
   const change = order && method === "CASH" && amount !== "" ? Number(amount) - order.total : null;
 
@@ -261,6 +289,39 @@ export default function PosRegister({ notify }) {
                 {change !== null && <div className="flex justify-between text-sm"><span className="ink-soft">เงินทอน</span><span className="font-mono" style={{ color: change < 0 ? "var(--terracotta)" : "var(--sage)" }}>{THB(change)}</span></div>}
               </div>
             )}
+            {method === "PROMPTPAY" && (
+              <div className="pt-2 space-y-2">
+                {!ppReady ? (
+                  <div className="rounded-xl p-3 text-sm surface-2 border line">
+                    <div className="ink">ยังไม่ได้ตั้งค่าพร้อมเพย์ของร้าน</div>
+                    <button onClick={() => go?.("settings")} className="brand-fg text-sm mt-1 inline-flex items-center gap-1">ไปที่ ตั้งค่า <Icon name="arrow-r" size={14} /></button>
+                  </div>
+                ) : (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <input value={qrAmount !== null ? qrAmount : (order?.total ? String(order.total) : "")}
+                        onChange={(e) => setQrAmount(e.target.value.replace(/[^\d.]/g, ""))}
+                        placeholder="ยอดที่ให้สแกน (฿)" className="form-input font-mono flex-1" />
+                      {qrAmount !== null && order && <button onClick={() => setQrAmount(null)} className="chip rounded-lg px-2 py-2 text-xs whitespace-nowrap">ตามบิล</button>}
+                    </div>
+                    {scanAmount > 0 ? (
+                      <button onClick={() => setBigQr(true)} title="แสดง QR ขนาดใหญ่ให้ลูกค้าสแกน" className="w-full rounded-xl p-3 flex items-center gap-3 text-left" style={{ background: "#fff", border: "1px solid var(--line)" }}>
+                        <QrCode value={promptPayPayload(pp.promptpay_id, scanAmount)} size={120} />
+                        <div className="min-w-0" style={{ color: "#251A12" }}>
+                          <div className="text-[11px] font-mono uppercase tracking-widest" style={{ color: "#6B5240" }}>PromptPay</div>
+                          <div className="font-mono text-xl">{THB(scanAmount)}</div>
+                          <div className="text-xs truncate">{pp.promptpay_name || formatPromptPayId(pp.promptpay_id)}</div>
+                          <div className="text-[11px] mt-1 inline-flex items-center gap-1" style={{ color: "#B07A3E" }}><Icon name="qr-pay" size={12} />แตะเพื่อขยาย</div>
+                        </div>
+                      </button>
+                    ) : <div className="text-xs ink-soft">ใส่ยอดเงินเพื่อสร้าง QR</div>}
+                    {order && scanAmount > 0 && Math.abs(scanAmount - order.total) > 0.001 && (
+                      <div className="text-[11px]" style={{ color: "var(--terracotta)" }}>ยอด QR ไม่ตรงกับบิล ({THB(order.total)})</div>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
             <button onClick={doPay} disabled={!order || order.items.length === 0 || busy}
               className="w-full mt-2 rounded-xl py-3 brand-bg text-white text-sm font-medium flex items-center justify-center gap-2 disabled:opacity-40">
               <Icon name="print" size={16} />ยืนยันชำระเงิน · พิมพ์สลิป
@@ -271,6 +332,8 @@ export default function PosRegister({ notify }) {
 
       {picking && <AddonPicker item={picking} addons={addonsByCat[catOf(picking)] || []} onClose={() => setPicking(null)}
         onConfirm={(opts) => { const m = picking; setPicking(null); addItem(m, opts); }} />}
+      {bigQr && ppReady && scanAmount > 0 && <PromptPayModal pp={pp} amount={scanAmount}
+        label={order ? `โต๊ะ ${table?.name || ""} · Order #${order.id}` : "ชำระเงิน"} onClose={() => setBigQr(false)} />}
       {slip && <SlipModal slip={slip} onClose={() => setSlip(null)} />}
     </>
   );
