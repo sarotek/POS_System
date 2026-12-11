@@ -1,7 +1,7 @@
 // Customer QR ordering flow (mobile) — StreamHome 888 design
 import React, { useEffect, useMemo, useState } from "react";
-import { createQrOrder, getAddons, getMenu, getTablesPublic, listPosTables } from "../api.js";
-import { CATEGORIES, FoodImage, Icon, QrCode, THB, TableStatusDot, catInfo, catOf, cls, errText } from "../ui.jsx";
+import { createQrOrder, getAddons, getMenu, getTablesPublic, listPosTables, qrOrderStatus } from "../api.js";
+import { CATEGORIES, FoodImage, Icon, QrCode, THB, TableStatusDot, catInfo, catOf, cls, errText, kitchenIdx, orderStage } from "../ui.jsx";
 
 // ===== Landing =====
 function ScreenWelcome({ onStart }) {
@@ -329,9 +329,32 @@ function ScreenCart({ cart, table, addonIndex, lineTotal, onBack, onChange, onCh
   );
 }
 
-// ===== Order placed =====
-function ScreenStatus({ orderId, table, cart, addonIndex, lineTotal, onDone }) {
+// ===== Order placed / live status =====
+const STAGES = [
+  { th: "ส่งออเดอร์ให้ครัวแล้ว", en: "Sent to kitchen", icon: "check" },
+  { th: "พ่อครัวกำลังทำ", en: "Cooking", icon: "coffee" },
+  { th: "พร้อมเสิร์ฟ", en: "Ready", icon: "bell" },
+  { th: "เสิร์ฟแล้ว — ขอบคุณค่ะ", en: "Served", icon: "star" },
+];
+
+function ScreenStatus({ placed, table, addonIndex, lineTotal, onDone }) {
+  const { orderId, cart, itemIds } = placed;
   const total = cart.reduce((s, l) => s + lineTotal(l), 0);
+  const [stage, setStage] = useState(0); // index into STAGES: 0 pending … 3 served
+
+  useEffect(() => {
+    if (!table?.token) return;
+    let alive = true;
+    const poll = () => qrOrderStatus(orderId, table.token, itemIds).then((r) => {
+      if (!alive || !Array.isArray(r?.items)) return;
+      // a paid order has been served even if nobody moved it on the board
+      setStage(r.status === "PAID" ? 3 : kitchenIdx(orderStage(r.items)));
+    }).catch(() => {});
+    poll();
+    const id = setInterval(poll, 4000);
+    return () => { alive = false; clearInterval(id); };
+  }, [orderId, table?.token]);
+
   return (
     <div className="absolute inset-0 flex flex-col" style={{ background: "var(--paper)" }}>
       <div className="pt-8 px-5 pb-3">
@@ -342,13 +365,24 @@ function ScreenStatus({ orderId, table, cart, addonIndex, lineTotal, onDone }) {
 
       <div className="flex-1 overflow-y-auto no-scrollbar px-5 pb-10">
         <div className="rounded-2xl p-4 surface border line">
-          <div className="flex items-start gap-3 py-1">
-            <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 btn-ink"><Icon name="check" size={16} /></div>
-            <div className="flex-1">
-              <div className="text-sm font-medium ink">ส่งออเดอร์ให้ครัวแล้ว</div>
-              <div className="text-[11px] ink-soft">Sent to kitchen & bar · พนักงานจะนำมาเสิร์ฟที่โต๊ะ</div>
-            </div>
-          </div>
+          {STAGES.map((s, i) => {
+            // step 0 is done once the kitchen has the order; the step matching the kitchen stage pulses
+            const done = i === 0 || stage > i || stage === 3;
+            const current = !done && i === Math.max(1, stage);
+            return (
+              <div key={i} className="flex items-start gap-3 py-2">
+                <div className={cls("w-9 h-9 rounded-full flex items-center justify-center shrink-0",
+                  done ? "btn-ink" : current ? "brand-bg text-white pulse-soft" : "chip")}>
+                  <Icon name={s.icon} size={16} />
+                </div>
+                <div className="flex-1">
+                  <div className={cls("text-sm font-medium", (done || current) ? "ink" : "ink-soft")}>{s.th}</div>
+                  <div className="text-[11px] ink-soft">{s.en}</div>
+                </div>
+                {done && <Icon name="check" size={16} className="brand-fg" />}
+              </div>
+            );
+          })}
         </div>
 
         <div className="mt-5">
@@ -425,7 +459,7 @@ export default function CustomerApp({ initialToken = "" }) {
       const items = cart.map((l) => ({ menu_item_id: l.menu.id, qty: l.qty, addon_ids: l.addonIds, note: l.note || "" }));
       const r = await createQrOrder(table.token, items);
       if (r.ok) {
-        setPlaced({ orderId: r.order_id, cart });
+        setPlaced({ orderId: r.order_id, cart, itemIds: r.item_ids || [] });
         setCart([]);
         setScreen("status");
       } else setError(errText(r));
@@ -451,7 +485,7 @@ export default function CustomerApp({ initialToken = "" }) {
       {screen === "cart" && <ScreenCart cart={cart} table={table} addonIndex={addonIndex} lineTotal={lineTotal}
         sending={sending} error={error}
         onBack={() => setScreen("menu")} onChange={cartChange} onCheckout={checkout} />}
-      {screen === "status" && placed && <ScreenStatus orderId={placed.orderId} table={table} cart={placed.cart}
+      {screen === "status" && placed && <ScreenStatus key={placed.orderId + ":" + placed.itemIds.join(",")} placed={placed} table={table}
         addonIndex={addonIndex} lineTotal={lineTotal} onDone={() => setScreen("menu")} />}
     </div>
   );

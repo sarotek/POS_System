@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { getAddons, getMenu, getOrder, listPosTables, pay, posAddItem, posDeleteItem } from "../../api.js";
-import { CATEGORIES, FoodImage, Icon, Modal, THB, Topbar, catOf, cls, errText } from "../../ui.jsx";
+import { CATEGORIES, FoodImage, Icon, Modal, StatusPill, THB, Topbar, catOf, cls, errText } from "../../ui.jsx";
 
 function AddonPicker({ item, addons, onClose, onConfirm }) {
   const [picked, setPicked] = useState([]);
@@ -229,7 +229,7 @@ export default function PosRegister({ notify }) {
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="text-sm font-medium ink">{it.name} <span className="font-mono ink-soft">×{it.qty}</span></div>
-                    <div className="text-[11px] ink-soft">{it.station} · {THB(it.unit_price)}</div>
+                    <div className="text-[11px] ink-soft flex items-center gap-2">{it.station} · {THB(it.unit_price)} <StatusPill status={it.kitchen_status} /></div>
                     {it.note && <div className="text-[11px] brand-fg italic">{it.note}</div>}
                   </div>
                   <div className="flex items-center gap-2">

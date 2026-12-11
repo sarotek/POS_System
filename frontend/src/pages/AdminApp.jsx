@@ -160,7 +160,7 @@ export default function AdminApp() {
       <AdminShell tab={tab} setTab={go} onLogout={() => { localStorage.removeItem("admin_secret"); setAuthed(false); }}>
         {tab === "dash" && <Dashboard go={go} />}
         {tab === "pos" && <PosRegister notify={notify} />}
-        {tab === "orders" && <Orders go={go} />}
+        {tab === "orders" && <Orders notify={notify} />}
         {tab === "menu" && <MenuAdmin notify={notify} />}
         {tab === "addons" && <AddonsAdmin notify={notify} />}
         {tab === "tables" && <TablesAdmin notify={notify} />}

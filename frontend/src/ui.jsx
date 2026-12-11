@@ -109,13 +109,31 @@ export function QrCode({ value, size = 160, className = "" }) {
 }
 
 // ===== Status =====
+export const KITCHEN = [
+  { id: "PENDING", th: "รอยืนยัน", en: "Pending", cls: "text-[#8A5C2A] bg-[#FBE9CC]", tone: "#FBE9CC" },
+  { id: "COOKING", th: "กำลังทำ", en: "Cooking", cls: "text-[#9A4E1F] bg-[#FAD9C7]", tone: "#FAD9C7" },
+  { id: "READY", th: "พร้อมเสิร์ฟ", en: "Ready", cls: "text-[#3C6131] bg-[#D7E6CB]", tone: "#D7E6CB" },
+  { id: "SERVED", th: "เสิร์ฟแล้ว", en: "Served", cls: "text-[#3A2A1F] bg-[#E7D3B3]", tone: "#E7D3B3" },
+];
+export const kitchenIdx = (s) => Math.max(0, KITCHEN.findIndex((k) => k.id === (s || "PENDING")));
+// The order's stage is its least advanced item.
+export const orderStage = (items = []) =>
+  items.length ? KITCHEN[Math.min(...items.map((i) => kitchenIdx(i.kitchen_status)))].id : "SERVED";
+export function StatusPill({ status }) {
+  const k = KITCHEN[kitchenIdx(status)];
+  return (
+    <span className={cls("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap", k.cls)}>
+      <span className="w-1.5 h-1.5 rounded-full bg-current" />{k.th}
+    </span>
+  );
+}
 export function TableStatusDot({ busy }) {
   return <span className="inline-block w-2 h-2 rounded-full" style={{ background: busy ? "#C9603A" : "#6B8E5A" }} />;
 }
 export function OpenPill({ busy }) {
   return busy
-    ? <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium text-[#9A4E1F] bg-[#FAD9C7]"><Icon name="dot" size={8} stroke={0} />มีออเดอร์เปิด</span>
-    : <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium text-[#3C6131] bg-[#D7E6CB]"><Icon name="dot" size={8} stroke={0} />ว่าง</span>;
+    ? <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium text-[#9A4E1F] bg-[#FAD9C7]"><span className="w-1.5 h-1.5 rounded-full bg-current" />มีออเดอร์เปิด</span>
+    : <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium text-[#3C6131] bg-[#D7E6CB]"><span className="w-1.5 h-1.5 rounded-full bg-current" />ว่าง</span>;
 }
 
 // ===== Charts =====

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { adminReportDetails } from "../../api.js";
 import { addDays, fetchDaily, fetchOpenOrders, flattenItems, today } from "../../reportData.js";
-import { BarChart, Donut, Icon, OpenPill, StatCard, THB, Topbar, catInfo } from "../../ui.jsx";
+import { BarChart, Donut, Icon, StatCard, StatusPill, THB, Topbar, catInfo, orderStage } from "../../ui.jsx";
 
 export default function Dashboard({ go }) {
   const [daily, setDaily] = useState([]);
@@ -91,7 +91,7 @@ export default function Dashboard({ go }) {
                     <div className="text-sm ink line-clamp-1">{o.items.map((it) => it.name + (it.qty > 1 ? ` ×${it.qty}` : "")).join(", ") || "—"}</div>
                     <div className="text-[11px] ink-soft font-mono">#{o.id} · {o.items.reduce((s, i) => s + i.qty, 0)} รายการ</div>
                   </div>
-                  <OpenPill busy />
+                  <StatusPill status={orderStage(o.items)} />
                   <div className="font-mono text-sm ink w-20 text-right">{THB(o.total)}</div>
                 </div>
               ))}
