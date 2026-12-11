@@ -10,7 +10,7 @@ from pathlib import Path
 import os, uuid
 
 from db import get_db, engine, Base
-from models import Table, MenuItem, Order, OrderItem, Ticket, Payment, AddonPrice, Addon
+from models import Table, MenuItem, Order, OrderItem, Ticket, Payment, AddonPrice, Addon, Setting
 
 Base.metadata.create_all(bind=engine)
 
@@ -72,7 +72,7 @@ app.add_middleware(
 )
 
 # static media mount
-MEDIA_DIR = Path("/data/media")
+MEDIA_DIR = Path(os.getenv("MEDIA_DIR", "/data/media"))
 MEDIA_DIR.mkdir(parents=True, exist_ok=True)
 from fastapi.staticfiles import StaticFiles
 app.mount("/media", StaticFiles(directory=str(MEDIA_DIR)), name="media")
@@ -631,6 +631,53 @@ def _sum_by_station_between(db: Session, start_dt, end_dt):
     for st, total in rows:
         totals[st] = float(total or 0.0)
     return totals
+
+# ---------- Settings (PromptPay) ----------
+# Keys the admin can edit. PROMPTPAY_ID / PROMPTPAY_NAME env vars are used
+# as defaults until a value is saved from the Settings page.
+SETTING_DEFAULTS = {
+    "promptpay_id": os.getenv("PROMPTPAY_ID", ""),
+    "promptpay_name": os.getenv("PROMPTPAY_NAME", ""),
+}
+
+class SettingsPatch(BaseModel):
+    promptpay_id: Optional[str] = None
+    promptpay_name: Optional[str] = None
+
+def _read_settings(db: Session) -> dict:
+    out = dict(SETTING_DEFAULTS)
+    for row in db.query(Setting).all():
+        if row.key in out:
+            out[row.key] = row.value or ""
+    return out
+
+def _clean_promptpay_id(raw: str) -> str:
+    digits = "".join(ch for ch in (raw or "") if ch.isdigit())
+    if digits.startswith("66") and len(digits) == 11:  # +66 8x xxx xxxx
+        digits = "0" + digits[2:]
+    if digits and len(digits) not in (10, 13, 15):
+        raise HTTPException(status_code=400, detail="PromptPay ID ต้องเป็นเบอร์มือถือ 10 หลัก, เลขบัตร/เลขผู้เสียภาษี 13 หลัก หรือ e-Wallet 15 หลัก")
+    return digits
+
+@app.get("/admin/settings")
+def admin_get_settings(db: Session = Depends(get_db), _: None = Depends(require_admin)):
+    return _read_settings(db)
+
+@app.patch("/admin/settings")
+def admin_patch_settings(payload: SettingsPatch, db: Session = Depends(get_db), _: None = Depends(require_admin)):
+    data = payload.model_dump(exclude_none=True) if hasattr(payload, "model_dump") else payload.dict(exclude_none=True)
+    if "promptpay_id" in data:
+        data["promptpay_id"] = _clean_promptpay_id(data["promptpay_id"])
+    if "promptpay_name" in data:
+        data["promptpay_name"] = data["promptpay_name"].strip()[:60]
+    for k, v in data.items():
+        row = db.query(Setting).filter(Setting.key == k).first()
+        if row:
+            row.value = v
+        else:
+            db.add(Setting(key=k, value=v))
+    db.commit()
+    return {"ok": True, **_read_settings(db)}
 
 @app.get("/admin/reports/summary", response_model=ReportOut)
 def report_summary(period: str = "day", anchor: Optional[str] = None, start_date: Optional[str] = None, end_date: Optional[str] = None, db: Session = Depends(get_db), _: None = Depends(require_admin)):

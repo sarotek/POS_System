@@ -84,3 +84,9 @@ class Payment(Base):
     paid_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
     order = relationship("Order", back_populates="payments")
+
+class Setting(Base):
+    """Simple key/value shop settings (e.g. promptpay_id)."""
+    __tablename__ = "settings"
+    key: Mapped[str] = mapped_column(String, primary_key=True)
+    value: Mapped[str] = mapped_column(String, default="")
