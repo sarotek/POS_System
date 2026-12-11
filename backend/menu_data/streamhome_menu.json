@@ -1,0 +1,939 @@
+{
+ "source": [
+  "MENUอาหาร 3003.pdf",
+  "ปริ้นเครื่องดื่ม0805.pdf"
+ ],
+ "items": [
+  {
+   "name": "เล้งแซบ (หม้อไฟ)",
+   "name_en": "Spicy pork neck bones soup (Leng Zaab) - Hotpot",
+   "price": 160,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "เล้งแซบ (ชาม)",
+   "name_en": "Spicy pork neck bones soup (Leng Zaab) - Bowl",
+   "price": 80,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ซุปเปอร์ขาไก่ (หม้อไฟ)",
+   "name_en": "Spicy chicken feet soup - Hotpot",
+   "price": 120,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ซุปเปอร์ขาไก่ (ชาม)",
+   "name_en": "Spicy chicken feet soup - Bowl",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวคลุกกะปิ",
+   "name_en": "Thai shrimp paste fried rice with sweet pork",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวหน้าไก่หวาน",
+   "name_en": "Sweet chicken with rice",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดกากหมู",
+   "name_en": "Fried rice with pork cracklings",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ผัดไทย",
+   "name_en": "Pad Thai without shrimp",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ผัดไทยกุ้ง",
+   "name_en": "Pad Thai with shrimp",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ผัดไทยมังสวิรัติ",
+   "name_en": "Pad Thai Vegetarian",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ก๋วยเตี๋ยวหลอด",
+   "name_en": "Steamed rice noodle with tofu and minced chicken",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดน้ำพริกลงเรือ",
+   "name_en": "Thai spicy shrimp paste fried rice",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดน้ำพริกลงเรือ + แกงจืดเต้าหู้หมูสับ",
+   "name_en": "Thai spicy shrimp paste fried rice + tofu and minced pork soup",
+   "price": 89,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดกระเพรา หมู",
+   "name_en": "Stir fried basil and chili with rice - Pork",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดกระเพรา หมูสับ",
+   "name_en": "Stir fried basil and chili with rice - Minced pork",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดกระเพรา หมูสามชั้น",
+   "name_en": "Stir fried basil and chili with rice - Pork belly",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดกระเพรา ไก่",
+   "name_en": "Stir fried basil and chili with rice - Chicken",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดกระเพรา กุ้ง",
+   "name_en": "Stir fried basil and chili with rice - Shrimp",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดกระเพรา ปลาหมึก",
+   "name_en": "Stir fried basil and chili with rice - Squid",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดหน่อไม้ใบโหระพา หมู",
+   "name_en": "Stir fried bamboo and sweet basil with rice - Pork",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดหน่อไม้ใบโหระพา หมูสับ",
+   "name_en": "Stir fried bamboo and sweet basil with rice - Minced pork",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดหน่อไม้ใบโหระพา หมูสามชั้น",
+   "name_en": "Stir fried bamboo and sweet basil with rice - Pork belly",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดหน่อไม้ใบโหระพา ไก่",
+   "name_en": "Stir fried bamboo and sweet basil with rice - Chicken",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดหน่อไม้ใบโหระพา กุ้ง",
+   "name_en": "Stir fried bamboo and sweet basil with rice - Shrimp",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดหน่อไม้ใบโหระพา ปลาหมึก",
+   "name_en": "Stir fried bamboo and sweet basil with rice - Squid",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดกระเทียมพริกไทย หมู",
+   "name_en": "Stir fried garlic and pepper with rice - Pork",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดกระเทียมพริกไทย หมูสับ",
+   "name_en": "Stir fried garlic and pepper with rice - Minced pork",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดกระเทียมพริกไทย หมูสามชั้น",
+   "name_en": "Stir fried garlic and pepper with rice - Pork belly",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดกระเทียมพริกไทย ไก่",
+   "name_en": "Stir fried garlic and pepper with rice - Chicken",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดกระเทียมพริกไทย กุ้ง",
+   "name_en": "Stir fried garlic and pepper with rice - Shrimp",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดกระเทียมพริกไทย ปลาหมึก",
+   "name_en": "Stir fried garlic and pepper with rice - Squid",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดพริกแกงใต้ถั่วฝักยาว หมู",
+   "name_en": "Stir fried Southern curry paste and long bean with rice - Pork",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดพริกแกงใต้ถั่วฝักยาว หมูสับ",
+   "name_en": "Stir fried Southern curry paste and long bean with rice - Minced pork",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดพริกแกงใต้ถั่วฝักยาว หมูสามชั้น",
+   "name_en": "Stir fried Southern curry paste and long bean with rice - Pork belly",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดพริกแกงใต้ถั่วฝักยาว ไก่",
+   "name_en": "Stir fried Southern curry paste and long bean with rice - Chicken",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดพริกแกงใต้ถั่วฝักยาว กุ้ง",
+   "name_en": "Stir fried Southern curry paste and long bean with rice - Shrimp",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัดพริกแกงใต้ถั่วฝักยาว ปลาหมึก",
+   "name_en": "Stir fried Southern curry paste and long bean with rice - Squid",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัด หมู",
+   "name_en": "Fried rice with onion, tomato and egg - Pork",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัด หมูสับ",
+   "name_en": "Fried rice with onion, tomato and egg - Minced pork",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัด หมูสามชั้น",
+   "name_en": "Fried rice with onion, tomato and egg - Pork belly",
+   "price": 65,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัด ไก่",
+   "name_en": "Fried rice with onion, tomato and egg - Chicken",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัด กุ้ง",
+   "name_en": "Fried rice with onion, tomato and egg - Shrimp",
+   "price": 65,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวผัด ปลาหมึก",
+   "name_en": "Fried rice with onion, tomato and egg - Squid",
+   "price": 65,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวต้ม หมู",
+   "name_en": "Rice soup - Pork",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวต้ม หมูสับ",
+   "name_en": "Rice soup - Minced pork",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวต้ม หมูสามชั้น",
+   "name_en": "Rice soup - Pork belly",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวต้ม ไก่",
+   "name_en": "Rice soup - Chicken",
+   "price": 50,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวต้ม กุ้ง",
+   "name_en": "Rice soup - Shrimp",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวต้ม ปลาหมึก",
+   "name_en": "Rice soup - Squid",
+   "price": 60,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ข้าวเปล่า",
+   "name_en": "Steamed rice",
+   "price": 10,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ไข่ดาว",
+   "name_en": "Fried egg",
+   "price": 10,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ไข่เจียว",
+   "name_en": "Thai-style omelet",
+   "price": 15,
+   "category": "FOOD",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "เอสเพรสโซ่ (ร้อน)",
+   "name_en": "Espresso - Hot",
+   "price": 35,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "เอสเพรสโซ่ (เย็น)",
+   "name_en": "Espresso - Iced",
+   "price": 60,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "เอสเพรสโซ่ (ปั่น)",
+   "name_en": "Espresso - Frappe",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "คาปูชิโน่ (เย็น)",
+   "name_en": "Cappuccino - Iced",
+   "price": 60,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "คาปูชิโน่ (ปั่น)",
+   "name_en": "Cappuccino - Frappe",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "มอคค่า (เย็น)",
+   "name_en": "Mocha - Iced",
+   "price": 60,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "มอคค่า (ปั่น)",
+   "name_en": "Mocha - Frappe",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ลาเต้ (เย็น)",
+   "name_en": "Latte - Iced",
+   "price": 60,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ลาเต้ (ปั่น)",
+   "name_en": "Latte - Frappe",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "มัคคิอาโต้ (เย็น)",
+   "name_en": "Macchiato - Iced",
+   "price": 60,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "มัคคิอาโต้ (ปั่น)",
+   "name_en": "Macchiato - Frappe",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "อเมริกาโน่ (ร้อน)",
+   "name_en": "Americano - Hot",
+   "price": 40,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "อเมริกาโน่ (เย็น)",
+   "name_en": "Americano - Iced",
+   "price": 50,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "โกโก้ (เย็น)",
+   "name_en": "Cocoa - Iced",
+   "price": 45,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "โกโก้ (ปั่น)",
+   "name_en": "Cocoa - Frappe",
+   "price": 50,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "นมสด (เย็น)",
+   "name_en": "Fresh milk - Iced",
+   "price": 40,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "นมสด (ปั่น)",
+   "name_en": "Fresh milk - Frappe",
+   "price": 45,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "นมสดคาราเมล (เย็น)",
+   "name_en": "Caramel milk - Iced",
+   "price": 45,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "นมสดคาราเมล (ปั่น)",
+   "name_en": "Caramel milk - Frappe",
+   "price": 55,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "นมมินท์ (เย็น)",
+   "name_en": "Mint milk - Iced",
+   "price": 45,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "นมมินท์ (ปั่น)",
+   "name_en": "Mint milk - Frappe",
+   "price": 55,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "นมชมพู (เย็น)",
+   "name_en": "Pink milk - Iced",
+   "price": 35,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "นมชมพู (ปั่น)",
+   "name_en": "Pink milk - Frappe",
+   "price": 45,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ชาดำเย็น (เย็น)",
+   "name_en": "Thai black tea - Iced",
+   "price": 30,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ชาดำเย็น (ปั่น)",
+   "name_en": "Thai black tea - Frappe",
+   "price": 35,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ชามะนาว (เย็น)",
+   "name_en": "Lime tea - Iced",
+   "price": 35,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ชามะนาว (ปั่น)",
+   "name_en": "Lime tea - Frappe",
+   "price": 45,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ชาเขียวนม (เย็น)",
+   "name_en": "Green milk tea - Iced",
+   "price": 40,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ชาเขียวนม (ปั่น)",
+   "name_en": "Green milk tea - Frappe",
+   "price": 50,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ชาไทย (เย็น)",
+   "name_en": "Thai milk tea - Iced",
+   "price": 40,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ชาไทย (ปั่น)",
+   "name_en": "Thai milk tea - Frappe",
+   "price": 50,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ชาไทยคาราเมล (เย็น)",
+   "name_en": "Thai tea caramel - Iced",
+   "price": 50,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ชาไทยคาราเมล (ปั่น)",
+   "name_en": "Thai tea caramel - Frappe",
+   "price": 60,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ชาเขียวคาราเมล (เย็น)",
+   "name_en": "Green tea caramel - Iced",
+   "price": 50,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ชาเขียวคาราเมล (ปั่น)",
+   "name_en": "Green tea caramel - Frappe",
+   "price": 60,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "นมสดสตรอว์เบอร์รี่ (เย็น)",
+   "name_en": "Fresh strawberry milk - Iced",
+   "price": 50,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "นมสดสตรอว์เบอร์รี่ (ปั่น)",
+   "name_en": "Fresh strawberry milk - Frappe",
+   "price": 60,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "กาแฟน้ำผึ้งมะนาว",
+   "name_en": "Honey lime coffee",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "กาแฟส้ม",
+   "name_en": "Orange coffee",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "กาแฟมะพร้าว",
+   "name_en": "Coconut coffee",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "กาแฟน้ำผึ้ง",
+   "name_en": "Honey coffee",
+   "price": 60,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "กาแฟมินท์",
+   "name_en": "Mint coffee",
+   "price": 55,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "โกโก้มินท์",
+   "name_en": "Iced mint cocoa",
+   "price": 50,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "โกโก้นมสดสตรอว์เบอร์รี่",
+   "name_en": "Iced cocoa strawberry",
+   "price": 55,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "ชาเขียวนมสดสตรอว์เบอร์รี่",
+   "name_en": "Iced green tea strawberry",
+   "price": 55,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "เพียวมัทฉะ",
+   "name_en": "Pure matcha",
+   "price": 50,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "มัทฉะน้ำส้ม",
+   "name_en": "Orange matcha",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "มัทฉะลาเต้",
+   "name_en": "Matcha latte",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "มัทฉะน้ำผึ้ง",
+   "name_en": "Honey matcha",
+   "price": 60,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "มัทฉะมะพร้าว",
+   "name_en": "Coconut matcha",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "มัทฉะน้ำผึ้งมะนาว",
+   "name_en": "Honey lime matcha",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "มัทฉะลาเต้สตรอว์เบอร์รี่",
+   "name_en": "Strawberry matcha latte",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "มัทฉะนูเทลล่านมโอ๊ต 0%",
+   "name_en": "Nutella matcha oat milk 0%",
+   "price": 75,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "สมูทตี้ส้ม",
+   "name_en": "Orange smoothie",
+   "price": 55,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "สมูทตี้ส้ม + โยเกิร์ต",
+   "name_en": "Orange smoothie + yogurt",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "สมูทตี้มะม่วง",
+   "name_en": "Mango smoothie",
+   "price": 55,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "สมูทตี้มะม่วง + โยเกิร์ต",
+   "name_en": "Mango smoothie + yogurt",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "สมูทตี้บลูเบอร์รี่",
+   "name_en": "Blueberry smoothie",
+   "price": 55,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "สมูทตี้บลูเบอร์รี่ + โยเกิร์ต",
+   "name_en": "Blueberry smoothie + yogurt",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "สมูทตี้มิกซ์เบอร์รี่",
+   "name_en": "Mix berry smoothie",
+   "price": 55,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "สมูทตี้มิกซ์เบอร์รี่ + โยเกิร์ต",
+   "name_en": "Mix berry smoothie + yogurt",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "สมูทตี้สตรอว์เบอร์รี่",
+   "name_en": "Strawberry smoothie",
+   "price": 55,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "สมูทตี้สตรอว์เบอร์รี่ + โยเกิร์ต",
+   "name_en": "Strawberry smoothie + yogurt",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "สมูทตี้สับปะรด",
+   "name_en": "Pineapple smoothie",
+   "price": 55,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "สมูทตี้สับปะรด + โยเกิร์ต",
+   "name_en": "Pineapple smoothie + yogurt",
+   "price": 65,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "แตงโมปั่นเนื้อล้วน",
+   "name_en": "Watermelon smoothie (without ice)",
+   "price": 55,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "มิกซ์เบอร์รี่โซดา",
+   "name_en": "Mix berry soda",
+   "price": 45,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "บลูเบอร์รี่โซดา",
+   "name_en": "Blueberry soda",
+   "price": 45,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "สตรอว์เบอร์รี่โซดา",
+   "name_en": "Strawberry soda",
+   "price": 45,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "มะนาวโซดา",
+   "name_en": "Lime soda",
+   "price": 45,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "แดงโซดา",
+   "name_en": "Sala flavoured syrup soda",
+   "price": 30,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "แดงโซดามะนาว",
+   "name_en": "Sala soda with lime",
+   "price": 35,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "น้ำเปล่า",
+   "name_en": "Water",
+   "price": 10,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "เป๊ปซี่",
+   "name_en": "Pepsi",
+   "price": 13,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "น้ำแข็ง",
+   "name_en": "Ice",
+   "price": 2,
+   "category": "DRINK",
+   "station": "BAR"
+  },
+  {
+   "name": "เฟรนช์ฟราย",
+   "name_en": "French fries",
+   "price": 35,
+   "category": "SNACK",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "นักเก็ตไก่ (S) 6 ชิ้น",
+   "name_en": "Chicken nugget (S) 6 pcs",
+   "price": 49,
+   "category": "SNACK",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "นักเก็ตไก่ (L) 10 ชิ้น",
+   "name_en": "Chicken nugget (L) 10 pcs",
+   "price": 75,
+   "category": "SNACK",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ชิคเก้นริง (S) 6 ชิ้น",
+   "name_en": "Chicken ring (S) 6 pcs",
+   "price": 45,
+   "category": "SNACK",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ชิคเก้นริง (L) 10 ชิ้น",
+   "name_en": "Chicken ring (L) 10 pcs",
+   "price": 70,
+   "category": "SNACK",
+   "station": "KITCHEN"
+  },
+  {
+   "name": "ไก่คาราเกะ",
+   "name_en": "Chicken karaage",
+   "price": 69,
+   "category": "SNACK",
+   "station": "KITCHEN"
+  }
+ ]
+}
