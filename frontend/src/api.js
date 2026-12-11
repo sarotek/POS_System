@@ -1,4 +1,4 @@
-const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+export const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 // Public / POS
 export async function getMenu() {
@@ -25,11 +25,11 @@ export async function getOrder(orderId) {
   return r.json();
 }
 
-export async function posAddItem(tableId, menu_item_id, qty, note) {
+export async function posAddItem(tableId, menu_item_id, qty, note, addonIds) {
   const r = await fetch(`${API}/pos/orders/${tableId}/add-item`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ menu_item_id, qty, note }),
+    body: JSON.stringify({ menu_item_id, qty, note, addon_ids: addonIds && addonIds.length ? addonIds : undefined }),
   });
   return r.json();
 }
