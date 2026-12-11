@@ -2,24 +2,97 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─────────────────────────────────────────────────────────────
+   StreamHome 888 design tokens (warm café palette)
+   ───────────────────────────────────────────────────────────── */
 :root {
   color-scheme: light;
+  --cream: #F6EFDF;
+  --paper: #FFFBF3;
+  --paper-2: #FAF2E2;
+  --espresso: #251A12;
+  --espresso-2: #3A2A1F;
+  --mocha: #6B5240;
+  --latte: #E7D3B3;
+  --caramel: #8A5C2A;
+  --caramel-hi: #C99057;
+  --caramel-lo: #8A5C2A;
+  --sage: #6B8E5A;
+  --terracotta: #C9603A;
+  --line: #E5D6BD;
+  --line-2: #D9C7A8;
 }
 
-/* Small helpers */
-.btn { @apply inline-flex items-center justify-center px-3 py-2 rounded-md text-sm font-medium transition-colors; }
-.btn-primary { @apply bg-brand text-white hover:bg-brand-dark; }
-.btn-secondary { @apply bg-gray-100 text-gray-800 hover:bg-gray-200; }
-.btn-danger { @apply bg-red-500 text-white hover:bg-red-600; }
-.card { @apply bg-white rounded-xl shadow-sm border border-gray-200; }
-.card-header { @apply px-4 py-3 border-b border-gray-100 font-semibold; }
-.card-body { @apply p-4; }
-.input { @apply border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand focus:border-brand; }
-.select { @apply border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand focus:border-brand bg-white; }
-.table th { @apply text-left text-sm font-semibold text-gray-700; }
-.table td { @apply text-sm text-gray-800; }
-.badge { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium; }
-.badge-open { @apply bg-amber-100 text-amber-800; }
-.badge-paid { @apply bg-emerald-100 text-emerald-800; }
+html, body { background: var(--cream); color: var(--espresso); }
+body {
+  font-family: 'IBM Plex Sans Thai', 'IBM Plex Sans', system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+.font-display { font-family: 'DM Serif Display', 'Prata', 'IBM Plex Sans Thai', serif; letter-spacing: -.01em; }
+.font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
-body { @apply bg-gray-50 text-gray-900; }
+/* utilities */
+.surface { background: var(--paper); border-color: var(--line); }
+.surface-2 { background: var(--paper-2); border-color: var(--line); }
+.ink { color: var(--espresso); }
+.ink-soft { color: var(--mocha); }
+.brand-bg { background: var(--caramel); }
+.brand-fg { color: var(--caramel); }
+.brand-border { border-color: var(--caramel); }
+.line { border-color: var(--line); }
+.hairline { border-color: var(--line-2); }
+.ring-brand { box-shadow: 0 0 0 2px var(--caramel) inset; }
+.chip { background: var(--paper-2); border: 1px solid var(--line); }
+.chip-active { background: var(--espresso); color: var(--paper); border: 1px solid var(--espresso); }
+.btn-brand { background: var(--caramel); color: #fff; }
+.btn-brand:hover { filter: brightness(1.06); }
+.btn-ink { background: var(--espresso); color: var(--paper); }
+.btn-soft { background: var(--paper-2); color: var(--espresso); border: 1px solid var(--line); }
+.btn-soft:hover { border-color: var(--line-2); }
+.divide-line > * + * { border-top: 1px solid var(--line); }
+.dn-row { padding-top: .875rem; padding-bottom: .875rem; }
+
+.scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 99px; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.img-ph {
+  background:
+    repeating-linear-gradient(45deg, rgba(176,122,62,.18) 0 8px, rgba(176,122,62,.08) 8px 16px),
+    var(--paper-2);
+  color: var(--mocha);
+}
+
+.form-input {
+  width: 100%;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 14px;
+  outline: none;
+  color: var(--espresso);
+}
+.form-input:focus { border-color: var(--caramel); }
+
+/* receipt look */
+.receipt {
+  background: #FFFCF5; color: #1d150f;
+  background-image: linear-gradient(transparent 23px, rgba(0,0,0,.04) 24px);
+  background-size: 100% 24px;
+}
+
+@keyframes pulse-soft { 0%,100% { opacity: 1 } 50% { opacity: .4 } }
+.pulse-soft { animation: pulse-soft 1.6s ease-in-out infinite; }
+@keyframes slide-up { from { transform: translateY(16px); opacity: 0 } to { transform: none; opacity: 1 } }
+.slide-up { animation: slide-up .25s ease-out both; }
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+.fade-in { animation: fade-in .25s ease-out both; }
+
+/* print only the receipt */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; left: 0; top: 0; box-shadow: none !important; }
+}

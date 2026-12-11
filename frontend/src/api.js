@@ -1,4 +1,4 @@
-const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+export const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 // Public / POS
 export async function getMenu() {
@@ -25,11 +25,11 @@ export async function getOrder(orderId) {
   return r.json();
 }
 
-export async function posAddItem(tableId, menu_item_id, qty, note) {
+export async function posAddItem(tableId, menu_item_id, qty, note, addonIds) {
   const r = await fetch(`${API}/pos/orders/${tableId}/add-item`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ menu_item_id, qty, note }),
+    body: JSON.stringify({ menu_item_id, qty, note, addon_ids: addonIds && addonIds.length ? addonIds : undefined }),
   });
   return r.json();
 }
@@ -195,5 +195,38 @@ export async function adminUploadMedia(file) {
   const fd = new FormData();
   fd.append("file", file);
   const r = await fetch(`${API}/admin/media/upload`, { method: "POST", headers: adminHeaders(), body: fd });
+  return r.json();
+}
+
+// Kitchen board
+export async function kitchenOrders() {
+  const r = await fetch(`${API}/kitchen/orders`);
+  return r.json();
+}
+
+export async function kitchenAdvance(orderId, fromStatus, toStatus) {
+  const r = await fetch(`${API}/kitchen/orders/${orderId}/advance`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ from_status: fromStatus, to_status: toStatus || undefined }),
+  });
+  return r.json();
+}
+
+export async function kitchenSetItem(itemId, status) {
+  const r = await fetch(`${API}/kitchen/items/${itemId}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status }),
+  });
+  return r.json();
+}
+
+// Customer: status of the items they just ordered
+export async function qrOrderStatus(orderId, tableToken, itemIds) {
+  const url = new URL(`${API}/qr/orders/${orderId}`);
+  url.searchParams.set("table_token", tableToken);
+  if (itemIds?.length) url.searchParams.set("item_ids", itemIds.join(","));
+  const r = await fetch(url);
   return r.json();
 }

@@ -45,6 +45,22 @@ if 'snack_special' not in a_cols:
     with engine.begin() as conn:
         conn.execute(text("ALTER TABLE addon_prices ADD COLUMN snack_special FLOAT DEFAULT 0.0"))
 
+# ensure order_items.kitchen_status / created_at exist (kitchen board)
+try:
+    oi_cols = [c['name'] if isinstance(c, dict) else c.name for c in insp.get_columns('order_items')]
+except Exception:
+    oi_cols = []
+if oi_cols and 'kitchen_status' not in oi_cols:
+    with engine.begin() as conn:
+        # items that already exist are treated as served so the board starts clean
+        conn.execute(text("ALTER TABLE order_items ADD COLUMN kitchen_status VARCHAR DEFAULT 'PENDING'"))
+        conn.execute(text("UPDATE order_items SET kitchen_status = 'SERVED'"))
+if oi_cols and 'created_at' not in oi_cols:
+    with engine.begin() as conn:
+        conn.execute(text("ALTER TABLE order_items ADD COLUMN created_at DATETIME"))
+
+KITCHEN_FLOW = ["PENDING", "COOKING", "READY", "SERVED"]
+
 app = FastAPI(title="Restaurant POS API")
 
 app.add_middleware(
@@ -214,6 +230,27 @@ def load_selected_addons(db: Session, addon_ids: Optional[List[int]], addon_name
         return q.all()
     return []
 
+def join_note(addon_names: List[str], note: Optional[str]) -> str:
+    parts = []
+    if addon_names:
+        parts.append("+ " + ", ".join(addon_names))
+    if note and note.strip():
+        parts.append(note.strip())
+    return " | ".join(parts)
+
+def item_out(it: OrderItem):
+    return {
+        "id": it.id,
+        "name": it.menu_item.name,
+        "station": it.menu_item.station,
+        "qty": it.qty,
+        "unit_price": it.unit_price,
+        "note": it.note,
+        "line_total": it.qty * it.unit_price,
+        "kitchen_status": it.kitchen_status or "PENDING",
+        "created_at": it.created_at.isoformat() if it.created_at else None,
+    }
+
 # ---------- Public: QR ----------
 @app.post("/qr/orders")
 def create_qr_order(payload: QrOrderIn, db: Session = Depends(get_db)):
@@ -237,12 +274,12 @@ def create_qr_order(payload: QrOrderIn, db: Session = Depends(get_db)):
             # legacy fallback to static prices map
             pass
         surcharge = sum([a.price for a in selected]) if selected else calc_addon_surcharge(i.addons, prices, getattr(menu, 'category', None))
-        note_txt = ("+ " + ", ".join(surcharge_names)) if surcharge_names else None
+        note_txt = join_note(surcharge_names, i.note)
         oi = OrderItem(
             order_id=order.id,
             menu_item_id=menu.id,
             qty=max(1, i.qty),
-            note=note_txt or i.note or "",
+            note=note_txt,
             unit_price=menu.price + surcharge
         )
         db.add(oi)
@@ -262,7 +299,7 @@ def create_qr_order(payload: QrOrderIn, db: Session = Depends(get_db)):
         db.add(Ticket(order_id=order.id, station="BAR", type="NEW", payload=txt))
 
     db.commit()
-    return {"ok": True, "order_id": order.id}
+    return {"ok": True, "order_id": order.id, "item_ids": [x.id for x in kitchen_items + bar_items]}
 
 # ---------- POS ----------
 @app.get("/pos/tables")
@@ -288,17 +325,8 @@ def get_order(order_id: int, db: Session = Depends(get_db)):
     items = []
     subtotal = 0.0
     for it in order.items:
-        line = it.qty * it.unit_price
-        subtotal += line
-        items.append({
-            "id": it.id,
-            "name": it.menu_item.name,
-            "station": it.menu_item.station,
-            "qty": it.qty,
-            "unit_price": it.unit_price,
-            "note": it.note,
-            "line_total": line
-        })
+        subtotal += it.qty * it.unit_price
+        items.append(item_out(it))
 
     return {
         "id": order.id,
@@ -327,8 +355,8 @@ def pos_add_item(table_id: int, item: QrItemIn, db: Session = Depends(get_db)):
     selected = load_selected_addons(db, getattr(item, 'addon_ids', None), getattr(item, 'addons', None))
     surcharge_names = [a.name for a in selected]
     surcharge = sum([a.price for a in selected]) if selected else calc_addon_surcharge(item.addons, prices, getattr(menu, 'category', None))
-    note_txt = ("+ " + ", ".join(surcharge_names)) if surcharge_names else None
-    oi = OrderItem(order_id=order.id, menu_item_id=menu.id, qty=max(1, item.qty), note=note_txt or item.note or "", unit_price=menu.price + surcharge)
+    note_txt = join_note(surcharge_names, item.note)
+    oi = OrderItem(order_id=order.id, menu_item_id=menu.id, qty=max(1, item.qty), note=note_txt, unit_price=menu.price + surcharge)
     db.add(oi)
     db.flush()
     db.refresh(oi)
@@ -380,6 +408,76 @@ def pos_delete_item(order_id: int, item_id: int, db: Session = Depends(get_db)):
     db.delete(it)
     db.commit()
     return {"ok": True}
+
+# ---------- Kitchen board ----------
+class KitchenStatusIn(BaseModel):
+    status: str  # PENDING | COOKING | READY | SERVED
+
+class KitchenAdvanceIn(BaseModel):
+    from_status: str
+    to_status: Optional[str] = None  # default: next step in the flow
+
+@app.get("/kitchen/orders")
+def kitchen_orders(db: Session = Depends(get_db)):
+    """Open orders with every item's kitchen status, oldest first."""
+    orders = db.query(Order).filter(Order.status == "OPEN").order_by(Order.created_at, Order.id).all()
+    out = []
+    for o in orders:
+        items = [item_out(it) for it in o.items]
+        out.append({
+            "id": o.id,
+            "table": o.table.name,
+            "table_id": o.table_id,
+            "channel": o.channel,
+            "created_at": o.created_at.isoformat() if o.created_at else None,
+            "total": sum(it["line_total"] for it in items),
+            "items": items,
+        })
+    return out
+
+@app.patch("/kitchen/items/{item_id}")
+def kitchen_set_item(item_id: int, payload: KitchenStatusIn, db: Session = Depends(get_db)):
+    st = payload.status.upper()
+    if st not in KITCHEN_FLOW:
+        raise HTTPException(status_code=400, detail="status must be PENDING|COOKING|READY|SERVED")
+    it = db.query(OrderItem).filter(OrderItem.id == item_id).first()
+    if not it:
+        raise HTTPException(status_code=404, detail="Item not found")
+    it.kitchen_status = st
+    db.commit()
+    return {"ok": True}
+
+@app.post("/kitchen/orders/{order_id}/advance")
+def kitchen_advance(order_id: int, payload: KitchenAdvanceIn, db: Session = Depends(get_db)):
+    """Move every item of an order that is in from_status to the next status."""
+    frm = payload.from_status.upper()
+    if frm not in KITCHEN_FLOW:
+        raise HTTPException(status_code=400, detail="invalid from_status")
+    to = (payload.to_status or "").upper() or (KITCHEN_FLOW[KITCHEN_FLOW.index(frm) + 1] if frm != "SERVED" else "SERVED")
+    if to not in KITCHEN_FLOW:
+        raise HTTPException(status_code=400, detail="invalid to_status")
+    order = db.query(Order).filter(Order.id == order_id).first()
+    if not order:
+        raise HTTPException(status_code=404, detail="Order not found")
+    n = 0
+    for it in order.items:
+        if (it.kitchen_status or "PENDING") == frm:
+            it.kitchen_status = to
+            n += 1
+    db.commit()
+    return {"ok": True, "updated": n, "to_status": to}
+
+@app.get("/qr/orders/{order_id}")
+def qr_order_status(order_id: int, table_token: str, item_ids: Optional[str] = None, db: Session = Depends(get_db)):
+    """Customer view of their order: only works with the table's own token."""
+    order = db.query(Order).filter(Order.id == order_id).first()
+    if not order or order.table.token != table_token:
+        raise HTTPException(status_code=404, detail="Order not found")
+    items = order.items
+    if item_ids:
+        wanted = {int(x) for x in item_ids.split(",") if x.strip().isdigit()}
+        items = [it for it in items if it.id in wanted]
+    return {"id": order.id, "table": order.table.name, "status": order.status, "items": [item_out(it) for it in items]}
 
 # ---------- Menu & Tables (public) ----------
 @app.get("/menu")

@@ -57,6 +57,8 @@ class OrderItem(Base):
     qty: Mapped[int] = mapped_column(Integer, default=1)
     note: Mapped[str] = mapped_column(String, default="")
     unit_price: Mapped[float] = mapped_column(Float)
+    kitchen_status: Mapped[str] = mapped_column(String, default="PENDING")  # PENDING | COOKING | READY | SERVED
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=True)
 
     order = relationship("Order", back_populates="items")
     menu_item = relationship("MenuItem")
